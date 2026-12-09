@@ -19,8 +19,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html,
 body {
   margin: 0;
+  overflow-x: hidden;
   min-height: 100dvh;
   padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -213,6 +215,8 @@ body {
   line-height: 1.45;
   font-weight: 500;
   cursor: pointer;
+  word-break: break-word;
+  overflow-wrap: anywhere;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
@@ -335,12 +339,12 @@ body {
 
 #search-input {
   flex: 1;
-  min-width: 220px;
+  min-width: 200px;
   padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 16px;
   background: var(--surface);
 }
 
@@ -378,4 +382,76 @@ body {
 
 .hidden {
   display: none !important;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 14px 12px;
+  }
+  .topbar h1 {
+    font-size: 1.15rem;
+  }
+  .subtitle {
+    font-size: 0.8rem;
+  }
+  .pill {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+  .tabs {
+    margin: 10px auto 8px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 10px 6px;
+    font-size: 0.86rem;
+    min-height: 44px;
+  }
+  .container {
+    padding: 4px 10px;
+  }
+  .scope-btn {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+  .card,
+  .flashcard {
+    padding: 15px 13px;
+    border-radius: 14px;
+  }
+  .q-text {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+  .opt-btn {
+    padding: 11px 12px;
+    font-size: 0.88rem;
+    min-height: 44px;
+  }
+  .quiz-actions .primary-btn,
+  .quiz-actions .secondary-btn,
+  .flashcard .primary-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+  .fc-nav {
+    gap: 8px;
+  }
+  .fc-nav button {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  .cheat-item {
+    padding: 12px 13px;
+  }
+  .cheat-item h3 {
+    font-size: 0.95rem;
+  }
+  .cheat-ans {
+    font-size: 0.88rem;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
 }
