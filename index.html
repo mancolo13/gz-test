@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Тест по Госзакупкам КР — 100 вопросов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>⚖️ Тест по Госзакупкам КР</h1>
+        <p class="subtitle">Вопросы 1–100 + ссылки на статьи Закона (07.08.2023)</p>
+      </div>
+      <div class="stats-row">
+        <div class="pill">✅ Знаю: <strong id="known-count">0</strong>/100</div>
+        <div class="pill warn">❌ Ошибок: <strong id="wrong-count">0</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Режимы">
+    <button class="tab-btn active" data-tab="quiz" type="button">📝 Тест</button>
+    <button class="tab-btn" data-tab="cards" type="button">🃏 Карточки</button>
+    <button class="tab-btn" data-tab="list" type="button">🔍 Шпаргалка</button>
+  </nav>
+
+  <main class="container">
+    <!-- QUIZ MODE -->
+    <section id="tab-quiz" class="panel active">
+      <div class="scope-bar" id="quiz-scopes">
+        <button class="scope-btn active" data-scope="rand20" type="button">🎲 Случайные 20</button>
+        <button class="scope-btn" data-scope="all" type="button">📚 Все 100</button>
+        <button class="scope-btn" data-scope="1-25" type="button">1–25</button>
+        <button class="scope-btn" data-scope="26-50" type="button">26–50</button>
+        <button class="scope-btn" data-scope="51-75" type="button">51–75</button>
+        <button class="scope-btn" data-scope="76-100" type="button">76–100</button>
+        <button class="scope-btn" data-scope="mistakes" type="button">🔁 Ошибки (<span id="mistakes-badge">0</span>)</button>
+      </div>
+
+      <div id="quiz-box" class="card">
+        <div class="card-meta">
+          <span id="q-progress" class="badge">Вопрос 1 из 20</span>
+          <span id="q-ref" class="ref-badge"></span>
+          <span id="q-score" class="score-badge">Верно: 0</span>
+        </div>
+
+        <h2 id="q-text" class="q-text"></h2>
+        <div id="q-options" class="options-list"></div>
+
+        <div id="q-explain" class="explain-box hidden">
+          <div id="q-feedback" class="q-feedback"></div>
+          <div id="q-keywords" class="q-keywords"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button id="q-next" class="primary-btn hidden" type="button">Следующий вопрос →</button>
+          <button id="q-restart" class="secondary-btn hidden" type="button">🔄 Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS MODE -->
+    <section id="tab-cards" class="panel">
+      <div class="cards-toolbar">
+        <div class="scope-bar">
+          <button id="fc-all" class="scope-btn active" type="button">Все 100</button>
+          <button id="fc-unlearned" class="scope-btn" type="button">Только неизученные</button>
+        </div>
+        <span id="fc-counter" class="badge">1 / 100</span>
+      </div>
+
+      <div id="flashcard" class="flashcard">
+        <div class="card-meta">
+          <span id="fc-num" class="badge">Вопрос #1</span>
+          <span id="fc-ref" class="ref-badge"></span>
+        </div>
+        <h2 id="fc-question" class="q-text"></h2>
+        <div id="fc-answer-wrap" class="fc-answer-wrap hidden">
+          <div class="fc-label">Правильный вариант:</div>
+          <p id="fc-answer" class="fc-answer"></p>
+          <div id="fc-keywords" class="q-keywords"></div>
+        </div>
+        <button id="fc-flip" class="primary-btn" type="button">👁️ Показать ответ</button>
+      </div>
+
+      <div class="fc-nav">
+        <button id="fc-prev" class="secondary-btn" type="button">← Назад</button>
+        <button id="fc-mark" class="success-btn" type="button">✅ Знаю</button>
+        <button id="fc-next" class="secondary-btn" type="button">Вперёд →</button>
+      </div>
+    </section>
+
+    <!-- SEARCH / CHEAT SHEET MODE -->
+    <section id="tab-list" class="panel">
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Поиск по вопросу, ответу, ключевым словам или статье (напр. демпинг, ст. 17)..." autocomplete="off" />
+        <span id="search-count" class="search-count">Показано: 100</span>
+      </div>
+      <div id="cheat-list" class="cheat-list"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
